@@ -1,42 +1,28 @@
-# MochiMochi
+# Application d'apprentissage des Kanas (Hiragana & Katakana)
 
-This template should help get you started developing with Vue 3 in Vite.
+Application web interactive développée en Vue.js 3 et TypeScript permettant d'apprendre et de réviser les syllabaires japonais (Hiragana et Katakana) à travers des cartes mémoire (flashcards) et des questionnaires à choix multiples (QCM).
 
-## Recommended IDE Setup
+## Fonctionnalités
+* **Accueil et sélection du mode :** Choix du syllabaire et du mode d'entraînement depuis une interface claire (`HomeView.vue`).
+* **Mode Cartes Mémoire (Flashcards) :** Révision interactive des caractères japonais et de leur lecture en rōmaji (`AfficherCarteView.vue`).
+* **Mode Quiz (QCM) :** Entraînement dynamique avec génération de questions et suivi des réponses via un store dédié (`AfficherQCMView.vue`, `quizzKana.ts`).
+* **Typographie japonaise soignée :** Intégration locale de la police *Noto Sans JP* pour un affichage lisible et fidèle des caractères.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Stack Technique
+* **Framework Front-end :** Vue.js 3 (Composition API)
+* **Langage :** TypeScript (typage strict des structures de données de kanas)
+* **Gestion d'état :** Pinia (`stores/getKana.ts`, `stores/quizzKana.ts`)
+* **Routage :** Vue Router (`router/index.ts`)
+* **Outil de build :** Vite
 
-## Recommended Browser Setup
+## Architecture du projet
+* `src/views/` : Pages principales de l'application (`HomeView`, `AfficherCarteView`, `AfficherQCMView`).
+* `src/stores/` : Gestion centralisée de l'état avec Pinia (récupération des kanas et logique du quiz).
+* `src/services/` : Couche d'accès aux données (`getKana.service.ts`, `localsource.service.ts`).
+* `src/datasource/` : Jeu de données complet des Hiragana et Katakana (`data.ts`).
+* `src/types/` : Interfaces et définitions TypeScript (`kana.ts`).
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+## Installation et lancement en local
+1. Cloner le dépôt : `git clone https://github.com/Esteban-Dubois/apprentissage-kana.git`
+2. Installer les dépendances : `npm install`
+3. Lancer le serveur de développement : `npm run dev`
